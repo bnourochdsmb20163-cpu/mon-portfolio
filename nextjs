@@ -1,0 +1,110 @@
+import React from 'react';
+import { Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
+
+// DONNÉES À PERSONNALISER
+const DATA = {
+  name: "Ton Nom Complet",
+  title: "Étudiant en [Ta Spécialité]",
+  about: "Passionné par le développement web et les nouvelles technologies...",
+  education: [
+    { school: "Université [Nom]", degree: "Licence/Master en [Sujet]", year: "2023 - 2026" }
+  ],
+  experience: [
+    { company: "Entreprise X", role: "Stagiaire Développeur", period: "Été 2025", desc: "Développement d'interfaces..." }
+  ],
+  projects: [
+    { title: "Projet E-commerce", tech: "Next.js, Tailwind", link: "#" }
+  ],
+  socials: {
+    github: "https://github.com/ton-profil",
+    linkedin: "https://linkedin.com/in/ton-profil"
+  }
+};
+
+export default function Portfolio() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900 font-sans">
+      {/* NAVBAR */}
+      <nav className="sticky top-0 bg-white/80 backdrop-blur-md border-b z-50 p-4">
+        <div className="max-w-5xl mx-auto flex justify-between items-center">
+          <h1 className="font-bold text-xl text-blue-600">{DATA.name}</h1>
+          <div className="space-x-6 hidden md:flex">
+            <a href="#about" className="hover:text-blue-600 transition">À propos</a>
+            <a href="#projects" className="hover:text-blue-600 transition">Projets</a>
+            <a href="#contact" className="hover:text-blue-600 transition">Contact</a>
+          </div>
+        </div>
+      </nav>
+
+      <main className="max-w-5xl mx-auto p-6 space-y-20">
+        {/* HERO SECTION */}
+        <section id="about" className="py-10 text-center md:text-left md:flex items-center justify-between">
+          <div className="md:w-2/3">
+            <h2 className="text-5xl font-extrabold mb-4">Bonjour, je suis <span className="text-blue-600">{DATA.name}</span></h2>
+            <p className="text-xl text-gray-600 mb-6">{DATA.title}</p>
+            <p className="leading-relaxed">{DATA.about}</p>
+          </div>
+        </section>
+
+        {/* EDUCATION & EXPERIENCE */}
+        <section className="grid md:grid-cols-2 gap-10">
+          <div>
+            <h3 className="text-2xl font-bold mb-6 border-b-2 border-blue-600 w-fit">Parcours Académique</h3>
+            {DATA.education.map((edu, i) => (
+              <div key={i} className="mb-4 p-4 bg-white rounded-lg shadow-sm">
+                <p className="font-bold">{edu.degree}</p>
+                <p className="text-sm text-blue-500">{edu.school} | {edu.year}</p>
+              </div>
+            ))}
+          </div>
+          <div>
+            <h3 className="text-2xl font-bold mb-6 border-b-2 border-blue-600 w-fit">Expériences</h3>
+            {DATA.experience.map((exp, i) => (
+              <div key={i} className="mb-4 p-4 bg-white rounded-lg shadow-sm">
+                <p className="font-bold">{exp.role} @ {exp.company}</p>
+                <p className="text-sm text-gray-500">{exp.period}</p>
+                <p className="mt-2 text-sm">{exp.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* PROJETS */}
+        <section id="projects">
+          <h3 className="text-2xl font-bold mb-8">Mes Projets</h3>
+          <div className="grid md:grid-cols-2 gap-6">
+            {DATA.projects.map((proj, i) => (
+              <div key={i} className="group border rounded-xl p-6 hover:shadow-xl transition bg-white">
+                <h4 className="text-xl font-bold mb-2">{proj.title}</h4>
+                <p className="text-gray-500 mb-4">Technos: {proj.tech}</p>
+                <a href={proj.link} className="flex items-center text-blue-600 font-medium group-hover:underline">
+                  Voir le projet <ExternalLink size={16} className="ml-2" />
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CONTACT & SOCIALS */}
+        <section id="contact" className="py-10 text-center border-t">
+          <h3 className="text-2xl font-bold mb-6">Me contacter</h3>
+          <div className="flex justify-center space-x-8">
+            <a href={DATA.socials.github} className="hover:text-blue-600 transition flex flex-col items-center">
+              <Github size={30} /> <span className="text-xs mt-2">GitHub</span>
+            </a>
+            <a href={DATA.socials.linkedin} className="hover:text-blue-600 transition flex flex-col items-center">
+              <Linkedin size={30} /> <span className="text-xs mt-2">LinkedIn</span>
+            </a>
+            <a href="mailto:tonemail@exemple.com" className="hover:text-blue-600 transition flex flex-col items-center">
+              <Mail size={30} /> <span className="text-xs mt-2">Email</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="p-8 text-center text-gray-400 text-sm">
+        © 2026 - Réalisé avec Next.js pour le projet de M. Boulealam
+      </footer>
+    </div>
+  );
+}
